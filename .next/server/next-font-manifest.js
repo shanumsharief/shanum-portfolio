@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/Users/shanumsharief/shanum-portfolio/app/page":["static/media/cdec7fa3927eb560-s.p.woff2","static/media/8f65f8e9142e94b4-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';
