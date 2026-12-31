@@ -42,17 +42,20 @@ export default function AboutSection() {
 
           <div className="about-intro">
             <p>
-              I’m an Artificial Intelligence &amp; Data Science student
-              interested in building practical systems with machine learning,
-              computer vision, and data.
+              Final-year AI &amp; Data Science student. I build ML systems
+              end to end, from sensors and signal processing to trained
+              models, like a low-cost device that estimates hemoglobin
+              without a blood sample.
             </p>
           </div>
 
           <div className="education">
             <h2>Education</h2>
             <p>BE — Artificial Intelligence &amp; Data Science</p>
-            <p>CGPA — 8.88</p>
+            <p>2023–2027 · CGPA 8.88</p>
           </div>
+
+          
         </div>
 
         <div className="about-side">

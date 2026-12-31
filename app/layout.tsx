@@ -1,10 +1,8 @@
+
 import type { ReactNode } from "react";
 import "./globals.css";
-
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import TransitionOverlay from "../components/TransitionOverlay";
-import ResetHomeScroll from "../components/ResetHomeScroll";
+import SiteMenu from "../components/SiteMenu";
+import SmoothScroll from "../components/SmoothScroll";
 
 export const metadata = {
   title: "Khadeeja Shanum",
@@ -19,15 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ResetHomeScroll />
-
-        <TransitionOverlay />
-
-        <Navbar />
-
+        <SmoothScroll />
+        <SiteMenu/>
         {children}
-
-        <Footer />
       </body>
     </html>
   );

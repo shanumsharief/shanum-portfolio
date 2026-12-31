@@ -1,0 +1,112 @@
+.site-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 5vw;
+  color: #e8e5df;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s, visibility 0.8s;
+}
+.site-menu.show { opacity: 1; visibility: visible; }
+body:has(.destination-view) .site-menu { display: none; }
+
+.site-menu .site-menu-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 15px "Fraunces", Georgia, serif;
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.site-menu .site-menu-name:hover { color: #c5b98d; }
+
+.site-menu nav { display: flex; gap: 32px; }
+.site-menu button {
+  position: relative;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: 11px "IBM Plex Mono", monospace;
+  letter-spacing: 0.24em;
+  padding: 6px 0;
+}
+.site-menu nav button.active::after {
+  content: "";
+  position: absolute;
+  left: 45%;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ecb44d;
+}
+.site-menu .site-menu-toggle { display: none; }
+
+@media (max-width: 700px) {
+  .site-menu .site-menu-toggle { display: block; position: relative; z-index: 2; }
+  .site-menu nav { display: none; }
+  .site-menu nav.open {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 5, 12, 0.96);
+  }
+}
+
+/* Text sits opposite its planet, at any landscape window size */
+@media (min-aspect-ratio: 9/10) {
+  .universe-stage .planet-intro {
+    top: 50%;
+    bottom: auto;
+    left: 8%;
+    width: 44vw;
+    transform: translateY(-50%);
+  }
+  .universe-stage .planet-intro.is-skills,
+  .universe-stage .planet-intro.is-contact { left: 48%; }
+  .universe-stage .planet-intro.is-skills { top: 46%; }
+  .universe-stage .planet-intro.is-projects { top: 60%; }
+  .universe-stage .planet-intro.is-contact { top: 52%; }
+}
+.universe-stage .planet-intro h2 { font-size: clamp(54px, 7vw, 110px); }
+.universe-stage .planet-intro p { font-size: 11px; color: rgba(230, 232, 242, 0.8); }
+.universe-stage .planet-intro-number,
+.universe-stage .planet-reveal { font-size: 11px; }
+
+.universe-stage .planet-intro { pointer-events: auto; cursor: pointer; }
+.universe-stage.is-hovering .planet-reveal { border-color: #c5b98d; color: #c5b98d; }
+.universe-stage.is-hovering .planet-reveal-arrow { transform: translateX(7px); }
+
+/* Glass panel beside the planet */
+@media (min-aspect-ratio: 9/10) {
+  .universe-stage .destination-view {
+    right: 34%;
+    padding: 0 4vw 60px;
+    background: rgba(7, 9, 18, 0.78);
+    backdrop-filter: blur(18px);
+  }
+  .universe-stage .destination-view.is-skills,
+  .universe-stage .destination-view.is-contact { right: 0; left: 34%; }
+  .universe-stage .destination-content > h1 { font-size: clamp(48px, 6vw, 88px); }
+  .universe-stage .destination-columns,
+  .universe-stage .destination-skill-grid { grid-template-columns: 1fr; gap: 26px; margin-top: 45px; }
+}
+.mission-list { display: grid; gap: 38px; margin-top: 45px; }
+.mission-list article { border-top: 1px solid rgba(220, 225, 240, 0.2); padding-top: 22px; }
+.mission-list h2 { font: 500 26px "Fraunces", Georgia, serif; margin: 12px 0; }
+.mission-list article:first-child h2 { font-size: 38px; }
+.mission-list dl > div { margin-bottom: 12px; }
+.mission-list dt { color: #ecb44d; font: 10px "IBM Plex Mono", monospace; letter-spacing: 0.16em; }
+.mission-list dd { margin: 4px 0 0; font: 12px/1.8 "IBM Plex Mono", monospace; color: rgba(230, 232, 242, 0.85); }

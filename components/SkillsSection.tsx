@@ -6,14 +6,21 @@ const skillGroups = [
   {
     number: "01",
     title: "Machine Learning",
-    skills: ["Python", "Scikit-learn", "XGBoost"],
+    skills: ["Python", "Scikit-learn", "XGBoost", "TensorFlow", "PyTorch"],
     note: "models & prediction",
   },
   {
     number: "02",
-    title: "Data & Analysis",
-    skills: ["Pandas", "NumPy", "Matplotlib", "SciPy"],
-    note: "working with data",
+    title: "Data & Signal Processing",
+    skills: [
+      "Pandas",
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+      "SQL",
+      "FFT & filtering",
+    ],
+    note: "signals & data",
   },
   {
     number: "03",
@@ -23,9 +30,16 @@ const skillGroups = [
   },
   {
     number: "04",
-    title: "Tools",
-    skills: ["GitHub", "Jupyter", "VS Code", "Arduino IDE"],
-    note: "building & shipping",
+    title: "Hardware & Tools",
+    skills: [
+      "ESP32",
+      "MAX30102",
+      "Arduino IDE",
+      "GitHub",
+      "Jupyter",
+      "VS Code",
+    ],
+    note: "sensors & tooling",
   },
 ];
 
@@ -75,8 +89,8 @@ export default function SkillsSection() {
           </div>
 
           <p className="skills-intro">
-            A mix of machine learning, data, computer vision,
-            and the tools I use to turn ideas into working systems.
+            From sensors and signal processing to ML models and
+            computer vision, and the tools I use to get them working.
           </p>
         </div>
 

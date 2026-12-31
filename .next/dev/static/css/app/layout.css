@@ -3,6 +3,7 @@
   \*************************************************************************************************************************************************************************************************************************************************************/
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Space+Mono&display=swap");
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -164,6 +165,9 @@
   }
 }
 @layer utilities {
+  .invisible {
+    visibility: hidden;
+  }
   .visible {
     visibility: visible;
   }
@@ -175,6 +179,23 @@
   }
   .hidden {
     display: none;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .resize {
+    resize: both;
+  }
+  .ring {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .filter {
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
 }
 :root {
@@ -188,9 +209,8 @@
 }
 html {
   min-height: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: 64px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 body {
   min-height: 100%;
@@ -198,7 +218,7 @@ body {
   padding: 0;
   background: var(--cream);
   color: var(--dark-brown);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 a {
   color: inherit;
@@ -1674,6 +1694,30 @@ a {
   line-height: 1.8;
   color: var(--dark-brown);
 }
+.postcard-list {
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.postcard-list li {
+  position: relative;
+  margin-top: 8px;
+  padding-left: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--dark-brown);
+}
+.postcard-list li:first-child {
+  margin-top: 0;
+}
+.postcard-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--burgundy);
+}
 .postcard-tech {
   display: flex;
   flex-wrap: wrap;
@@ -1749,3 +1793,499 @@ a {
     gap: 4px;
   }
 }
+.universe-section {
+  position: relative;
+  min-height: 100svh;
+  background: #191939;
+  color: #f2e199;
+  overflow: hidden;
+}
+.universe-sky {
+  position: relative;
+  min-height: 100svh;
+  padding: 110px 8vw 100px;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse at 50% 100%,
+      rgba(111, 184, 230, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #191939,
+      #1b3a68
+    );
+}
+.universe-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background: repeating-radial-gradient(
+      ellipse at 50% 100%,
+      transparent 0,
+      transparent 90px,
+      rgba(111, 184, 230, 0.2) 92px,
+      transparent 95px
+    );
+}
+.universe-heading {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.universe-heading > span {
+  color: #6fb8e6;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+.universe-heading h2 {
+  margin: 18px 0 12px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.universe-heading p {
+  color: #b5c9db;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
+.planet-map {
+  position: relative;
+  max-width: 950px;
+  min-height: 480px;
+  margin: 45px auto 0;
+}
+.planet-link {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: #f2e199;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  transition: transform 0.3s ease;
+}
+.planet-link:hover {
+  transform: translateY(-9px);
+}
+.planet {
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  box-shadow: inset -18px -15px 30px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(111, 184, 230, 0.12);
+}
+.planet-one {
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle at 30% 25%, #f2e199, #c28d55 45%, #704b5b 100%);
+}
+.planet-two {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at 35% 30%, #b5e0ed, #5798bd 55%, #284c78);
+}
+.planet-three {
+  width: 165px;
+  height: 165px;
+  background: radial-gradient(circle at 35% 30%, #d9b2a0, #a75e69 48%, #4a315e);
+}
+.planet-four {
+  width: 85px;
+  height: 85px;
+  background: radial-gradient(circle at 30% 30%, #f3d68b, #c28c4e 55%, #61465a);
+}
+.planet-about {
+  top: 35px;
+  left: 8%;
+}
+.planet-skills {
+  top: 165px;
+  left: 37%;
+}
+.planet-projects {
+  top: 20px;
+  right: 7%;
+}
+.planet-contact {
+  top: 300px;
+  right: 30%;
+}
+.planet-label {
+  white-space: nowrap;
+  color: #f2e199;
+}
+@media (max-width: 700px) {
+  .universe-sky {
+    padding: 90px 6vw;
+  }
+  .planet-map {
+    min-height: 500px;
+    margin-top: 35px;
+  }
+  .planet-about {
+    left: 4%;
+    top: 30px;
+  }
+  .planet-skills {
+    left: 52%;
+    top: 155px;
+  }
+  .planet-projects {
+    right: 48%;
+    top: 260px;
+  }
+  .planet-contact {
+    right: 5%;
+    top: 365px;
+  }
+  .planet-one {
+    width: 95px;
+    height: 95px;
+  }
+  .planet-two {
+    width: 75px;
+    height: 75px;
+  }
+  .planet-three {
+    width: 115px;
+    height: 115px;
+  }
+  .planet-four {
+    width: 65px;
+    height: 65px;
+  }
+}
+html,
+body,
+main {
+  background: #03050c !important;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+    }
+  }
+}
+/*!*****************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[3]!./components/menu.css ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************/
+.site-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 5vw;
+  color: #e8e5df;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s, visibility 0.8s;
+}
+.site-menu.show { opacity: 1; visibility: visible; }
+body:has(.destination-view) .site-menu { display: none; }
+
+.site-menu .site-menu-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 15px "Fraunces", Georgia, serif;
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.site-menu .site-menu-name:hover { color: #c5b98d; }
+
+.site-menu nav { display: flex; gap: 32px; }
+.site-menu button {
+  position: relative;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: 11px "IBM Plex Mono", monospace;
+  letter-spacing: 0.24em;
+  padding: 6px 0;
+}
+.site-menu nav button.active::after {
+  content: "";
+  position: absolute;
+  left: 45%;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ecb44d;
+}
+.site-menu .site-menu-toggle { display: none; }
+
+@media (max-width: 700px) {
+  .site-menu .site-menu-toggle { display: block; position: relative; z-index: 2; }
+  .site-menu nav { display: none; }
+  .site-menu nav.open {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 5, 12, 0.96);
+  }
+}
+
+/* Text sits opposite its planet, at any landscape window size */
+@media (min-aspect-ratio: 9/10) {
+  .universe-stage .planet-intro {
+    top: 50%;
+    bottom: auto;
+    left: 8%;
+    width: 44vw;
+    transform: translateY(-50%);
+  }
+  .universe-stage .planet-intro.is-skills,
+  .universe-stage .planet-intro.is-contact { left: 48%; }
+  .universe-stage .planet-intro.is-skills { top: 46%; }
+  .universe-stage .planet-intro.is-projects { top: 60%; }
+  .universe-stage .planet-intro.is-contact { top: 52%; }
+}
+.universe-stage .planet-intro h2 { font-size: clamp(54px, 7vw, 110px); }
+.universe-stage .planet-intro p { font-size: 11px; color: rgba(230, 232, 242, 0.8); }
+.universe-stage .planet-intro-number,
+.universe-stage .planet-reveal { font-size: 11px; }
+
+.universe-stage .planet-intro { pointer-events: auto; cursor: pointer; }
+.universe-stage.is-hovering .planet-reveal { border-color: #c5b98d; color: #c5b98d; }
+.universe-stage.is-hovering .planet-reveal-arrow { transform: translateX(7px); }
+
+/* Glass panel beside the planet */
+@media (min-aspect-ratio: 9/10) {
+  .universe-stage .destination-view {
+    right: 34%;
+    padding: 0 4vw 60px;
+    background: rgba(7, 9, 18, 0.78);
+    backdrop-filter: blur(18px);
+  }
+  .universe-stage .destination-view.is-skills,
+  .universe-stage .destination-view.is-contact { right: 0; left: 34%; }
+  .universe-stage .destination-content > h1 { font-size: clamp(48px, 6vw, 88px); }
+  .universe-stage .destination-columns,
+  .universe-stage .destination-skill-grid { grid-template-columns: 1fr; gap: 26px; margin-top: 45px; }
+}
+.mission-list { display: grid; gap: 38px; margin-top: 45px; }
+.mission-list article { border-top: 1px solid rgba(220, 225, 240, 0.2); padding-top: 22px; }
+.mission-list h2 { font: 500 26px "Fraunces", Georgia, serif; margin: 12px 0; }
+.mission-list article:first-child h2 { font-size: 38px; }
+.mission-list dl > div { margin-bottom: 12px; }
+.mission-list dt { color: #ecb44d; font: 10px "IBM Plex Mono", monospace; letter-spacing: 0.16em; }
+.mission-list dd { margin: 4px 0 0; font: 12px/1.8 "IBM Plex Mono", monospace; color: rgba(230, 232, 242, 0.85); }
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[10].use[3]!./node_modules/lenis/dist/lenis.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
