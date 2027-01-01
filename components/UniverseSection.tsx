@@ -1376,7 +1376,7 @@ export default function UniverseSection() {
       zoomedMissionRef.current = missionId;
       hoveredMissionRef.current = null;
       overMoon = false;
-      renderer.domElement.style.cursor = "default";
+      renderer.domElement.style.setProperty('cursor', 'url("/cursor-arrow.png") 6 3, auto', 'important');
 
       setSelected(null);
       setHudVisible(false);
@@ -1719,7 +1719,7 @@ export default function UniverseSection() {
         overMoon = false;
         overPlanet = false;
         hoveredMissionRef.current = null;
-        renderer.domElement.style.cursor = "default";
+        renderer.domElement.style.setProperty('cursor', 'url("/cursor-arrow.png") 6 3, auto', 'important');
         return;
       }
 
@@ -1729,14 +1729,14 @@ export default function UniverseSection() {
         overPlanet = false;
         hoveredMissionRef.current =
           moonHit.object.userData.missionId as MissionId;
-        renderer.domElement.style.cursor = "pointer";
+        renderer.domElement.style.setProperty('cursor', 'url("/cursor-link.png") 6 3, pointer', 'important');
         return;
       }
 
       overMoon = false;
       hoveredMissionRef.current = null;
       overPlanet = !!hitPlanet(event);
-      renderer.domElement.style.cursor = overPlanet ? "pointer" : "default";
+      renderer.domElement.style.setProperty('cursor', overPlanet ? 'url("/cursor-link.png") 6 3, pointer' : 'url("/cursor-arrow.png") 6 3, auto', 'important');
     };
 
     const onLeave = () => {

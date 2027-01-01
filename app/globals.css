@@ -1844,7 +1844,7 @@ a {
    MOBILE
 ========================================= */
 
-@media (max-width: 800px) {
+@media (max-width: 640px) {
   .site-nav {
     padding: 1rem 1.2rem;
   }
@@ -2148,13 +2148,13 @@ a {
    CUSTOM SVG CURSOR
 ========================================= */
 
-@media (min-width: 801px) {
+@media (min-width: 641px) {
   html,
   body,
   body *,
   .transition-overlay,
   .transition-overlay * {
-    cursor: url("/cursor-arrow.svg") 2 2, auto !important;
+    cursor: url("/cursor-arrow.png") 6 3, auto !important;
   }
 
   a,
@@ -2163,11 +2163,11 @@ a {
   input,
   textarea,
   select {
-    cursor: url("/cursor-link.svg") 2 2, auto !important;
+    cursor: url("/cursor-link.png") 6 3, auto !important;
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 640px) {
   html,
   body,
   body * {
@@ -2554,7 +2554,7 @@ a {
    MOBILE POSTCARD
 ========================================= */
 
-@media (max-width: 800px) {
+@media (max-width: 640px) {
   .project-postcard-overlay {
     padding: 18px;
   }
