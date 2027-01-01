@@ -105,15 +105,15 @@ const missions: MissionData[] = [
     id: "haemoglobin",
     number: "01",
     shortLabel: "HAEMOGLOBIN",
-    status: "TEAM LEAD · BOTH PHASES",
+    status: "PROTOTYPE",
     name: "Non-invasive haemoglobin estimation",
-    problem: "Measuring haemoglobin usually means drawing blood.",
+    problem: "Anaemia screening needs a blood draw. Can a fingertip light sensor estimate haemoglobin instead?",
     built:
-      "Dual-wavelength PPG prototype (ESP32 + MAX30102) with signal processing, feature extraction, ensemble ML models and a live dashboard. I led the team through both phases.",
+      "ESP32 + MAX30102 prototype streaming red/IR PPG at 50 Hz, on-device DSP, quality-gated live dashboard. Led the team through hardware and ML phases. 16-feature waveform pipeline (optical ratios, perfusion, morphology, FFT) trained on raw per-subject waveforms, same extractor live and in training.",
     result:
-      "MAE 0.53 g/dL · R² 0.85 · RMSE 0.75 g/dL — paper accepted at ICSCNA 2026 (major revision)",
-    tags: "ESP32 · MAX30102 · Python · Scikit-learn · XGBoost",
-    github: "https://github.com/shanumsharief/Non-Invasive-Hb-Estimation",
+      "MAE 1.19 g/dL, R² +0.28 under repeated cross-validation, with demographics-only and PPG-only ablations reported. FFT/HR consistency 95% on good-quality device sessions. Paper accepted at ICSCNA 2026 (major revision). Uncalibrated prototype, not a medical device.",
+    tags: "ESP32 · MAX30102 · Python · XGBoost · FFT",
+    github: "https://github.com/shanumsharief/non-invasive-hb-estimation",
     moonRadius: 0.18,
     orbitFactor: 2.38,
     periodSeconds: 44,
@@ -127,11 +127,11 @@ const missions: MissionData[] = [
     shortLabel: "SMART SHELF",
     status: "PROTOTYPE",
     name: "Smart Shelf inventory",
-    problem: "Spotting low stock on a shop shelf.",
+    problem: "Spotting low stock on a shop shelf before it empties.",
     built:
-      "YOLOv8 product detector trained on data I collected and labelled myself in one store.",
+      "Collected and hand-labelled 1,058 product boxes across 20 shelf images in one store, trained YOLOv8n at 1024px, and built a Gradio dashboard that counts products live and raises low-stock alerts with snapshots.",
     result:
-      "20 images · 12 classes · 1,058 labelled boxes · mAP@50 0.26 — doesn't generalise to other stores yet",
+      "mAP@50 0.26, precision 0.54 on validation. Honest limits: 20 images, one store, closed 12-class catalog, no transfer to other stores yet — the dataset work is the point: labelling strategy, class imbalance, and why small data caps recall.",
     tags: "YOLOv8 · OpenCV · Roboflow · Gradio",
     github: "https://github.com/shanumsharief/smart-shelf-inventory",
     moonRadius: 0.16,
@@ -147,10 +147,11 @@ const missions: MissionData[] = [
     shortLabel: "INTRUSION DETECTION",
     status: "MODEL COMPARISON",
     name: "Network intrusion detection",
-    problem: "Detecting network attacks in traffic data.",
+    problem: "Flagging attack traffic in network connection records.",
     built:
-      "Compared CNN, LSTM and Transformer models on NSL-KDD; served the CNN through a FastAPI endpoint.",
-    result: "Three architectures benchmarked on the same data",
+      "Benchmarked CNN, LSTM and Transformer on NSL-KDD under one shared preprocessing pipeline, then served the CNN through a FastAPI prediction service with saved scaler and feature schema.",
+    result:
+      "Transformer led at 99.17% accuracy, LSTM 98.60%, all three under identical preprocessing so the comparison is clean. Random-split numbers run optimistic versus the official KDDTest+ set — noted in the repo, along with the next steps.",
     tags: "TensorFlow · PyTorch · FastAPI · Python",
     github: "https://github.com/shanumsharief/intrusion-detectionsystem",
     moonRadius: 0.22,
@@ -166,9 +167,11 @@ const missions: MissionData[] = [
     shortLabel: "F1 ANALYSIS",
     status: "PERSONAL",
     name: "Formula 1 race analysis",
-    problem: "I follow F1 and wanted to see the race data myself.",
-    built: "Visual exploration of race performance and trends.",
-    result: "Interactive dashboard over real telemetry data",
+    problem: "Where exactly does one driver gain time on another?",
+    built:
+      "Interactive telemetry dashboard over official F1 timing data — pick any session since 2018, overlay two drivers, and align their laps onto a common distance axis to compute time delta meter by meter, with speed heatmaps on the track map.",
+    result:
+      "Personal project, built for the love of it — and a real exercise in aligning messy time-series data from two moving cars.",
     tags: "FastF1 · Dash · Plotly · Pandas",
     github: "https://github.com/shanumsharief/f1-analysis",
     moonRadius: 0.17,
@@ -1189,6 +1192,9 @@ export default function UniverseSection() {
     };
 
     let lastWheel = 0;
+    let lastMoonSwitch = 0;
+    let moonScrollAccum = 0;
+    let moonScrollDirection = 0;
     let lastDirection = 0;
     let lastSize = 0;
     let moving = false;
@@ -1205,7 +1211,7 @@ export default function UniverseSection() {
       moving = true;
 
       lenis.scrollTo(stops[stop], {
-        duration: 1.6,
+        duration: 2.1,
         easing: (t: number) =>
           -(Math.cos(Math.PI * t) - 1) / 2,
         lock: true,
@@ -1518,6 +1524,7 @@ export default function UniverseSection() {
 
     const onWheel = (event: WheelEvent) => {
       if (zoomedMissionRef.current) {
+        // Moon zoomed: deliberate scroll switches moons (see cooldown below).
         const hudEl = (event.target as Element).closest(
           ".hud-column"
         ) as HTMLElement | null;
@@ -1535,21 +1542,21 @@ export default function UniverseSection() {
         event.preventDefault();
         event.stopImmediatePropagation();
 
+        // Scroll switches moons, but deliberately: accumulate a real
+        // gesture, then cool down so one flick = one moon, with time
+        // to read and click between switches.
         const now = performance.now();
         const direction = Math.sign(event.deltaY);
-        const size = Math.abs(event.deltaY);
-
-        const fresh =
-          now - lastWheel > 240 ||
-          (size > 20 && size > lastSize * 1.8) ||
-          (direction !== 0 && direction !== lastDirection);
-
-        lastSize = size;
-        if (direction !== 0) lastDirection = direction;
-        lastWheel = now;
-
-        if (!fresh || !direction || isSwitching || zoomState.t < 0.99) return;
-
+        if (!direction || isSwitching || zoomState.t < 0.99) return;
+        if (now - lastMoonSwitch < 1400) return;
+        if (direction !== moonScrollDirection) {
+          moonScrollDirection = direction;
+          moonScrollAccum = 0;
+        }
+        moonScrollAccum += Math.abs(event.deltaY);
+        if (moonScrollAccum < 160) return;
+        moonScrollAccum = 0;
+        lastMoonSwitch = now;
         switchZoomedMission(direction > 0 ? 1 : -1);
         return;
       }

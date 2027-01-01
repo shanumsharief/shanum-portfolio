@@ -1469,3 +1469,19 @@ body:has(.pcard-view) .site-menu { display: none; }
   .hud-column .hud-row-text { font-size: 11px; line-height: 1.55; }
   .hud-column .hud-footer { padding-top: 10px; gap: 8px; }
 }
+
+/* Moon HUD fit: densest mission (haemoglobin) must fit half-screen */
+@media (min-width: 640px) {
+  .hud-column {
+    top: 54%;
+    max-height: calc(100svh - 100px);
+    padding-bottom: 8px;
+  }
+  .hud-back { margin-bottom: 14px; }
+  .hud-meta { margin-bottom: 10px; }
+  .hud-title { margin-bottom: 16px; font-size: clamp(26px, min(3.4vw, 4.6vh), 40px); }
+  .hud-row { padding: 11px 0; }
+  .hud-row-label { margin-bottom: 5px; }
+  .hud-row-text { font-size: 11px; line-height: 1.62; }
+  .hud-footer { padding-top: 12px; gap: 10px; }
+}
